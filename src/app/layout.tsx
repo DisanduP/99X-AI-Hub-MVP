@@ -1,7 +1,7 @@
 import React from 'react';
 import { Sidebar } from '@/app/components/Sidebar';
 import { ErrorBoundary } from '@/app/components/ErrorBoundary';
-import { ThemeProvider } from 'next-themes';
+import { Providers } from './providers';
 import './globals.css';
 
 export const metadata = {
@@ -17,19 +17,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <Providers>
           <div className="flex h-screen bg-background">
             <Sidebar />
             <ErrorBoundary>
               {children}
             </ErrorBoundary>
           </div>
-        </ThemeProvider>
+        </Providers>
       </body>
     </html>
   );

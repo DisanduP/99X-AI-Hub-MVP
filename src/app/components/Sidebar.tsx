@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
+import { useEffect, useState } from 'react';
 import {
   LayoutDashboard,
   BarChart3,
@@ -49,6 +50,11 @@ const navItems: NavItem[] = [
 export function Sidebar() {
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <div className="w-64 h-screen bg-card border-r border-border flex flex-col">
@@ -105,7 +111,7 @@ export function Sidebar() {
           className="p-2 rounded-lg hover:bg-muted transition-colors"
           title="Toggle theme"
         >
-          {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          {mounted ? (theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />) : null}
         </button>
       </div>
     </div>
